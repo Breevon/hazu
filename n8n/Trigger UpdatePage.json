@@ -1,0 +1,350 @@
+{
+  "name": "Trigger UpdatePage",
+  "nodes": [
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "482e6900765e2a686134acc6f8a71fc46da08ac0fa25b81eb78992b19476d680@group.calendar.google.com",
+          "mode": "list",
+          "cachedResultName": "Test Calendar",
+          "cachedResultUrl": ""
+        },
+        "start": "={{ $json.Date.start }}",
+        "end": "={{ $json.Date.start }}",
+        "additionalFields": {
+          "allday": "yes",
+          "summary": "={{ $json.Name }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.4,
+      "position": [
+        784,
+        304
+      ],
+      "id": "6edf11b3-ebeb-4feb-a287-9202fa45eb3b",
+      "name": "Create Event If Doesnt Exist",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "C78awQbf8tslbOc1",
+          "name": "Google Calendar account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "update",
+        "pageId": {
+          "__rl": true,
+          "value": "={{ $('Notion Trigger').item.json.id }}",
+          "mode": "id"
+        },
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "eventId|rich_text",
+              "textContent": "={{ $json.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        1008,
+        304
+      ],
+      "id": "9ef39460-53e5-4012-8adc-08143f766d14",
+      "name": "Recreate EventId",
+      "credentials": {
+        "notionApi": {
+          "id": "f7M21cRw376sHHDM",
+          "name": "Notion account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "4d736663-2e5c-4244-975d-739d049c86ee",
+              "leftValue": "={{ $('Notion Trigger').item.json.eventId }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        560,
+        400
+      ],
+      "id": "9d5c23b4-dca1-4333-8c63-c76e83e85826",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "update",
+        "pageId": {
+          "__rl": true,
+          "value": "={{ $('Notion Trigger').item.json.id }}",
+          "mode": "id"
+        },
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "eventId|rich_text"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        784,
+        112
+      ],
+      "id": "2e73403e-2861-429f-891a-0a9c008edbbd",
+      "name": "Update a database page1",
+      "credentials": {
+        "notionApi": {
+          "id": "f7M21cRw376sHHDM",
+          "name": "Notion account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "calendar": {
+          "__rl": true,
+          "value": "482e6900765e2a686134acc6f8a71fc46da08ac0fa25b81eb78992b19476d680@group.calendar.google.com",
+          "mode": "list",
+          "cachedResultName": "Test Calendar",
+          "cachedResultUrl": ""
+        },
+        "eventId": "={{ $('Notion Trigger').item.json.eventId }}",
+        "updateFields": {
+          "allday": "yes",
+          "end": "={{ $('Notion Trigger').item.json.Date.start }}",
+          "start": "={{ $('Notion Trigger').item.json.Date.start }}",
+          "summary": "={{ $('Notion Trigger').item.json.Name }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.4,
+      "position": [
+        784,
+        496
+      ],
+      "id": "a5b9c428-2775-43b6-892a-6707b925a140",
+      "name": "Update an event",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "C78awQbf8tslbOc1",
+          "name": "Google Calendar account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "calendar": {
+          "__rl": true,
+          "value": "482e6900765e2a686134acc6f8a71fc46da08ac0fa25b81eb78992b19476d680@group.calendar.google.com",
+          "mode": "list",
+          "cachedResultName": "Test Calendar",
+          "cachedResultUrl": ""
+        },
+        "eventId": "={{ $('Notion Trigger').item.json.eventId }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.4,
+      "position": [
+        560,
+        112
+      ],
+      "id": "dc62e7dd-e7f7-477a-8a0d-126702edf5a2",
+      "name": "Delete an event",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "C78awQbf8tslbOc1",
+          "name": "Google Calendar account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "2be0892f-55ec-436e-8e21-07f6d715dec7",
+              "leftValue": "={{ $json.Checkbox }}",
+              "rightValue": "true.toBoolean",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        336,
+        304
+      ],
+      "id": "0d2489c4-4c2d-4067-b0e1-64b65c049688",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "event": "pagedUpdatedInDatabase",
+        "dataSourceId": {
+          "__rl": true,
+          "value": "dba52280-1e5b-82b9-b423-076448cd52dd",
+          "mode": "list",
+          "cachedResultName": "Plan (1)",
+          "cachedResultUrl": "https://app.notion.com/p/3e2522801e5b80f183fee47420b59ba0"
+        }
+      },
+      "type": "n8n-nodes-base.notionTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        112,
+        304
+      ],
+      "id": "3f303d59-f582-436a-bde9-83582e990a5b",
+      "name": "Notion Trigger",
+      "credentials": {
+        "notionApi": {
+          "id": "f7M21cRw376sHHDM",
+          "name": "Notion account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Create Event If Doesnt Exist": {
+      "main": [
+        [
+          {
+            "node": "Recreate EventId",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Create Event If Doesnt Exist",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update an event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete an event": {
+      "main": [
+        [
+          {
+            "node": "Update a database page1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Delete an event",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "667dc26e-1376-41b0-8b2b-265f99650b2c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "538b885acad216fde543f09ecc4480376370ef6a76dd44b44ae5eb933d4a280d"
+  },
+  "nodeGroups": [],
+  "id": "fPcYmqyh9HjB50WH",
+  "tags": []
+}
